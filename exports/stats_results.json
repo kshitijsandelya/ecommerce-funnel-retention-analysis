@@ -1,0 +1,63 @@
+{
+  "review_vs_delay": {
+    "test": "Mann-Whitney U (two-sided)",
+    "question": "Do late deliveries get different review scores than on-time ones?",
+    "n_late": 7658,
+    "n_on_time": 87902,
+    "mean_late": 2.565,
+    "mean_on_time": 4.295,
+    "median_late": 2.0,
+    "median_on_time": 5.0,
+    "mean_diff": -1.73,
+    "mean_diff_ci95": [
+      -1.766,
+      -1.693
+    ],
+    "U": 150142506.5,
+    "p_value": 0.0,
+    "prob_late_scores_higher": 0.223,
+    "rank_biserial": -0.554,
+    "takeaway": "Late deliveries average 2.565 stars vs 4.295 for on-time orders (difference -1.73, 95% CI [-1.766, -1.693]). The gap is statistically significant and very large: a random late order outscores a random on-time order only 22.3% of the time."
+  },
+  "repeat_vs_delay": {
+    "test": "Two-proportion z-test (two-sided)",
+    "question": "Are customers whose FIRST order arrived late less likely to buy again within 180 days?",
+    "n_late": 4178,
+    "n_on_time": 50721,
+    "repeaters_late": 114,
+    "repeaters_on_time": 1632,
+    "repeat_rate_late_pct": 2.73,
+    "repeat_rate_on_time_pct": 3.22,
+    "diff_pct_points": -0.49,
+    "diff_ci95_pct_points": [
+      -1.01,
+      0.03
+    ],
+    "z": -1.731,
+    "p_value": 0.08337546706072797,
+    "relative_change_pct": -15.2,
+    "takeaway": "Repeat rate is 2.73% after a late first order vs 3.22% after an on-time one (diff -0.49 pts, 95% CI [-1.01, 0.03]). The result is NOT statistically significant."
+  },
+  "payment_vs_failure": {
+    "test": "Chi-square test of independence",
+    "question": "Does the chance an order fails (canceled/unavailable) depend on payment type?",
+    "n_orders": 97391,
+    "chi2": 97.03,
+    "dof": 3,
+    "p_value": 6.746630331215212e-21,
+    "cramers_v": 0.0316,
+    "failure_rate_by_payment_type_pct": {
+      "boleto": 1.25,
+      "credit_card": 1.13,
+      "debit_card": 0.87,
+      "voucher": 3.1
+    },
+    "orders_by_payment_type": {
+      "boleto": 19382,
+      "credit_card": 73449,
+      "debit_card": 1495,
+      "voucher": 3065
+    },
+    "takeaway": "Failure rates differ by payment type (Chi2=97.03, p=6.75e-21), a statistically significant result, but Cramer's V = 0.0316 means the association is tiny."
+  }
+}

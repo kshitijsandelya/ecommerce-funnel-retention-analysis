@@ -1,0 +1,7 @@
+segment,customers,pct_customers,revenue,pct_revenue,avg_revenue_per_customer,avg_recency_days
+New big spenders,14379,15.44,4342507.08,28.25,302.0,93.0
+At-risk high value,13734,14.75,4221358.78,27.46,307.37,393.0
+Mid-recency one-time buyers,18020,19.35,2732934.43,17.78,151.66,221.0
+Lapsed one-time buyers,22516,24.18,1636693.77,10.65,72.69,395.0
+Recent one-time buyers,21666,23.27,1579092.76,10.27,72.88,91.0
+Loyal (repeat buyers),2789,3.0,860533.19,5.6,308.55,221.0

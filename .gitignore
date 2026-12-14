@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data that is large or can be regenerated (keep exports/dashboard_orders.csv.gz: the app needs it)
+data/raw/
+data/processed/
+exports/star_schema/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3

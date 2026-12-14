@@ -1,0 +1,5 @@
+leakage_bucket,orders,order_value,pct_of_total_value,leakage_rank
+None (delivered),96211,15373120.01,96.43,
+Stuck in pipeline,1699,311274.83,1.95,1.0
+Canceled,580,133069.85,0.83,2.0
+Unavailable,602,124221.54,0.78,3.0

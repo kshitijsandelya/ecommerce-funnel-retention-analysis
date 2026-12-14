@@ -1,0 +1,18 @@
+{
+  "name": "Olist Analytics",
+  "dataColors": ["#2563eb", "#f59e0b", "#16a34a", "#dc2626", "#94a3b8", "#60a5fa", "#7c3aed", "#0891b2"],
+  "background": "#FFFFFF",
+  "foreground": "#0f172a",
+  "tableAccent": "#2563eb",
+  "good": "#16a34a",
+  "neutral": "#f59e0b",
+  "bad": "#dc2626",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0f172a" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 11, "color": "#475569" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0f172a" }
+  },
+  "visualStyles": {
+    "*": { "*": { "title": [{ "show": true, "fontSize": 14 }], "border": [{ "show": false }] } }
+  }
+}

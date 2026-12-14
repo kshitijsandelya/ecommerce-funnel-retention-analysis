@@ -1,0 +1,93 @@
+// ============================================================================
+// POWER BI MEASURES  (create each one via: Table tools > New measure)
+// Put them all in fact_orders, or in a dedicated empty table called "_Measures".
+// Tip: the part after "//" is a comment, you can paste it too.
+// ============================================================================
+
+// ---------- Core volumes & revenue ------------------------------------------
+Total Orders = COUNTROWS ( fact_orders )
+
+Customers = DISTINCTCOUNT ( fact_orders[customer_unique_id] )
+
+GMV = SUM ( fact_orders[order_value] )
+
+Net Revenue = SUM ( fact_orders[net_revenue] )
+
+Avg Order Value = DIVIDE ( [GMV], [Total Orders] )
+
+// ---------- Delivery & satisfaction -----------------------------------------
+Delivered Orders = SUM ( fact_orders[is_delivered] )
+
+Delivery Conversion % = DIVIDE ( [Delivered Orders], [Total Orders] )
+
+// is_late is 1 / 0 for delivered orders and blank otherwise; AVERAGE ignores blanks
+Late Delivery % = AVERAGE ( fact_orders[is_late] )
+
+Avg Review Score = AVERAGE ( fact_orders[review_score] )
+
+Avg Delivery Days = AVERAGE ( fact_orders[delivery_days] )
+
+// ---------- Leakage ----------------------------------------------------------
+Leaked Value = SUM ( fact_orders[leaked_value] )
+
+Leakage % = DIVIDE ( [Leaked Value], [GMV] )
+
+At-Risk Revenue = SUM ( fact_orders[at_risk_value] )
+
+// ---------- Repeat customers -------------------------------------------------
+Repeat Customers =
+COUNTROWS (
+    FILTER (
+        VALUES ( fact_orders[customer_unique_id] ),
+        CALCULATE ( COUNTROWS ( fact_orders ) ) > 1
+    )
+)
+
+Repeat Customer % = DIVIDE ( [Repeat Customers], [Customers] )
+
+// ---------- Time intelligence (needs dim_date marked as a Date table) --------
+GMV Previous Month = CALCULATE ( [GMV], DATEADD ( dim_date[date], -1, MONTH ) )
+
+GMV MoM % = DIVIDE ( [GMV] - [GMV Previous Month], [GMV Previous Month] )
+
+Net Revenue YTD = TOTALYTD ( [Net Revenue], dim_date[date] )
+
+// ---------- Funnel (dynamic, responds to slicers) ----------------------------
+// 1) Create a table:  Modeling > New table
+Funnel Stages =
+DATATABLE (
+    "Stage", STRING,
+    "StageNo", INTEGER,
+    {
+        { "1 Placed", 1 },
+        { "2 Approved", 2 },
+        { "3 Shipped", 3 },
+        { "4 Delivered", 4 },
+        { "5 Delivered & reviewed", 5 }
+    }
+)
+
+// 2) Do NOT relate it to anything (disconnected table). Then this measure:
+Funnel Orders =
+SWITCH (
+    SELECTEDVALUE ( 'Funnel Stages'[StageNo] ),
+    1, SUM ( fact_orders[f_placed] ),
+    2, SUM ( fact_orders[f_approved] ),
+    3, SUM ( fact_orders[f_shipped] ),
+    4, SUM ( fact_orders[f_delivered] ),
+    5, SUM ( fact_orders[f_reviewed] ),
+    BLANK ()
+)
+
+Funnel % of Placed = DIVIDE ( [Funnel Orders], SUM ( fact_orders[f_placed] ) )
+
+// ---------- Calculated column (Table view > fact_orders > New column) --------
+Delay Bucket =
+SWITCH (
+    TRUE (),
+    ISBLANK ( fact_orders[delivery_delay_days] ), "Not delivered",
+    fact_orders[delivery_delay_days] <= 0, "1. On time / early",
+    fact_orders[delivery_delay_days] <= 3, "2. 1-3 days late",
+    fact_orders[delivery_delay_days] <= 7, "3. 4-7 days late",
+    "4. 8+ days late"
+)

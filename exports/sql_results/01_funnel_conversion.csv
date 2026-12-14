@@ -1,0 +1,6 @@
+stage_no,stage,orders,pct_of_placed,orders_lost,drop_off_pct
+1,Placed,99092,100.0,,
+2,Approved,98957,99.86,135.0,0.14
+3,Shipped,97210,98.1,1747.0,1.77
+4,Delivered,96204,97.09,1006.0,1.03
+5,Reviewed,95561,96.44,643.0,0.67
