@@ -4,6 +4,8 @@ An end-to-end analysis of the Olist Brazilian E-Commerce dataset to understand o
 
 The project uses Python for data cleaning and analysis, SQL for business queries, statistical tests to investigate customer behaviour, and Streamlit to present the findings through an interactive dashboard.
 
+**[🚀 Live Interactive Dashboard](https://ecommerce-funnel-retention-analysis.streamlit.app/)**
+
 ## Dashboard Preview
 
 ### 1. Overview
